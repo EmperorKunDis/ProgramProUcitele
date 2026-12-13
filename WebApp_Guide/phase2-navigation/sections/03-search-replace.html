@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Program pro učitele</title>
+  <script>
+    const prefix = "/ProgramProUcitele";
+    const path = location.pathname.startsWith(prefix + '/') ? location.pathname.slice(prefix.length) : '/';
+    const route = /^\/(landing|admin|WebApp_Guide)(?:\/|$)/.test(path) ? path : '/';
+    const target = new URL("https://antigravity.praut.cz");
+    target.pathname = route;
+    target.search = location.search;
+    target.hash = location.hash;
+    const lesson = path.match(/^\/WebApp_Guide\/([a-z0-9-]+)\/sections\/([a-z0-9-]+)\.html$/);
+    if (lesson) {
+      target.pathname = '/WebApp_Guide/' + lesson[1] + '/';
+      target.hash = lesson[2];
+    }
+    location.replace(target.href);
+  </script>
+</head>
+<body><p><a href="https://antigravity.praut.cz/">Otevřít Program pro učitele</a></p></body>
+</html>
